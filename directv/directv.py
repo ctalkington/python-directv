@@ -5,7 +5,6 @@ from socket import gaierror as SocketGIAEroor
 from typing import Any, Mapping, Optional
 
 import aiohttp
-import async_timeout
 from yarl import URL
 
 from .__version__ import __version__
@@ -74,7 +73,7 @@ class DIRECTV:
             self._close_session = True
 
         try:
-            with async_timeout.timeout(self.request_timeout):
+            async with asyncio.timeout(self.request_timeout):
                 response = await self._session.request(
                     method, url, auth=auth, data=data, params=params, headers=headers,
                 )
